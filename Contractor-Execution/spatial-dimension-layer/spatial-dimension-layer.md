@@ -1,0 +1,9 @@
+# 1. Spatial Dimension Layer
+
+1. This layer defines the foundational geometry, sizes, heights, and widths.
+2. It primarily handles dimensions for z-axis elements like floor heights, ceiling heights, and overall elevations.
+3. It acts as the primary 3D coordinate grid upon which all other system networks are anchored.
+4. Spatial boundaries for individual rooms and exterior building footprints are established here.
+5. **Bounding boxes:** Volumes are represented as axis-aligned bounding boxes (AABB) where needed. A bounding box is defined by two corner points `[x_min, y_min, z_min]` and `[x_max, y_max, z_max]` in the shared coordinate system. Use bounding boxes for clash detection and for elements that occupy a 3D region (e.g., equipment, duct runs, pipe chases).
+6. **3D volumes:** Extended regions (e.g., a corridor sweep, a shaft) are defined by a centerline or footprint plus an extrusion rule (vertical, or along path) and dimensions (width, depth, height). The resulting volume is the union of the swept region and is used for occupancy and clearance checks.
+7. **Installation tolerances (clearances):** For every physical object that passes through or occupies space, this layer (or the referencing layer) must account for installation clearances. The *clearance required* is the space needed to install or maintain the element (e.g., a hole diameter greater than pipe diameter). Tolerances are expressed in the same units as the coordinate system (e.g., meters). Use `clearance_required` or `physical_profile.clearance_required_meters` so that clash detection uses the full occupied volume, not just the nominal size.
